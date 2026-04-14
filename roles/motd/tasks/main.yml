@@ -1,0 +1,5 @@
+---
+- name: Set MOTD
+  copy:
+    content: "{{ motd_message }}"
+    dest: /etc/motd

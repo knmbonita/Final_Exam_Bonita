@@ -1,0 +1,3 @@
+nginx_port: 80
+prometheus_port: 9090
+motd_message: "Ansible Managed by Bonita"

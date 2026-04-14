@@ -1,0 +1,20 @@
+---
+- name: Install and configure Nginx (Enterprise Service)
+  hosts: web
+  become: true
+  vars_files:
+    - config.yaml
+
+  roles:
+    - nginx
+    - motd
+
+- name: Install and configure Prometheus (Monitoring Tool)
+  hosts: monitoring
+  become: true
+  vars_files:
+    - config.yaml
+
+  roles:
+    - prometheus
+    - motd

@@ -1,0 +1,35 @@
+---
+- name: Install dependencies
+  package:
+    name:
+      - wget
+      - tar
+    state: present
+
+- name: Download Prometheus
+  get_url:
+    url: https://github.com/prometheus/prometheus/releases/download/v2.47.0/prometheus-2.47.0.linux-amd64.tar.gz
+    dest: /tmp/prometheus.tar.gz
+
+- name: Extract Prometheus
+  unarchive:
+    src: /tmp/prometheus.tar.gz
+    dest: /opt/
+    remote_src: yes
+
+- name: Rename Prometheus folder
+  shell: mv /opt/prometheus-* /opt/prometheus
+  args:
+    creates: /opt/prometheus
+
+- name: Deploy Prometheus config
+  template:
+    src: prometheus.yml.j2
+    dest: /opt/prometheus/prometheus.yml
+
+- name: Run Prometheus
+  shell: |
+    nohup /opt/prometheus/prometheus \
+    --config.file=/opt/prometheus/prometheus.yml \
+    --web.listen-address=":{{ prometheus_port }}" &
+  
